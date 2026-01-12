@@ -337,7 +337,7 @@
                 inputCont.classList.add('hidden');
                 btnCancel.classList.add('hidden');
                 
-                msg.textContent = message;
+                msg.innerHTML = message.replace(/\n/g, '<br>');
                 input.value = defaultValue;
 
                 if (type === 'alert') {
@@ -516,7 +516,29 @@
                     <div id="exportModal" class="modal"><div class="modal-content max-w-md"><div class="flex justify-between items-center p-6 border-b border-gray-100"><h2 class="text-lg font-bold text-gray-800">Exportar / Imprimir</h2><button class="text-gray-400 hover:text-gray-600 transition closeModalBtn" data-modal="exportModal">&times;</button></div><div class="p-6"><div class="mb-4 flex gap-2"><button id="btnSelectAll" class="text-[10px] font-bold text-brand-600 uppercase hover:underline">Selecionar Todos</button><span class="text-gray-300">|</span><button id="btnDeselectAll" class="text-[10px] font-bold text-gray-400 uppercase hover:underline">Desmarcar Todos</button></div><div class="mb-6 bg-brand-50/50 p-4 rounded-xl border border-brand-100/50"><label class="flex items-center gap-3 cursor-pointer select-none"><div class="relative"><input type="checkbox" id="exportOnlyStock" class="sr-only peer"><div class="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-500"></div></div><span class="text-xs font-bold text-gray-600 uppercase">Apenas itens com estoque</span></label></div><div class="grid grid-cols-2 gap-3 mb-8" id="exportCheckboxes"><label class="flex items-center gap-2 p-3 border border-gray-100 rounded-lg text-xs font-bold text-gray-500 uppercase cursor-pointer hover:bg-gray-50 transition"><input type="checkbox" checked class="export-col text-brand-500 rounded focus:ring-brand-500" value="qty"> Estoque</label><label class="flex items-center gap-2 p-3 border border-gray-100 rounded-lg text-xs font-bold text-gray-500 uppercase cursor-pointer hover:bg-gray-50 transition"><input type="checkbox" checked class="export-col text-brand-500 rounded focus:ring-brand-500" value="model"> Modelo</label><label class="flex items-center gap-2 p-3 border border-gray-100 rounded-lg text-xs font-bold text-gray-500 uppercase cursor-pointer hover:bg-gray-50 transition"><input type="checkbox" checked class="export-col text-brand-500 rounded focus:ring-brand-500" value="brand"> Marca</label><label class="flex items-center gap-2 p-3 border border-gray-100 rounded-lg text-xs font-bold text-gray-500 uppercase cursor-pointer hover:bg-gray-50 transition"><input type="checkbox" checked class="export-col text-brand-500 rounded focus:ring-brand-500" value="material"> Material</label><label class="flex items-center gap-2 p-3 border border-gray-100 rounded-lg text-xs font-bold text-gray-500 uppercase cursor-pointer hover:bg-gray-50 transition"><input type="checkbox" checked class="export-col text-brand-500 rounded focus:ring-brand-500" value="cost"> Custo</label><label class="flex items-center gap-2 p-3 border border-gray-100 rounded-lg text-xs font-bold text-gray-500 uppercase cursor-pointer hover:bg-gray-50 transition"><input type="checkbox" checked class="export-col text-brand-500 rounded focus:ring-brand-500" value="sale"> Venda</label></div><div class="flex gap-3"><button id="btnPrintSheet" class="flex-1 bg-gray-800 hover:bg-gray-900 text-white font-bold py-3.5 rounded-xl text-sm transition uppercase">Imprimir</button><button id="btnGenerateXLS" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-xl text-sm shadow-lg shadow-emerald-100 transition uppercase">Baixar Excel</button></div></div></div></div>
 
                     <!-- Forecast Modal -->
-                    <div id="medianModal" class="modal"><div class="modal-content"><div class="flex justify-between items-center p-6 border-b border-gray-100"><h2 class="text-lg font-bold text-gray-800">Inteligência Financeira</h2><button class="text-gray-400 hover:text-gray-600 transition closeModalBtn" data-modal="medianModal">&times;</button></div><div class="p-6"><div class="bg-indigo-50/50 p-5 rounded-2xl mb-6 border border-indigo-100/50"><h3 class="text-xs font-bold text-indigo-500 mb-4 uppercase tracking-wide">Ajuste de Preços em Massa</h3><div class="flex gap-2"><select id="bulkCategory" class="flex-1 bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs uppercase focus:border-indigo-500 outline-none text-indigo-900 font-bold"><option value="VIDRO">Vidro</option><option value="CERÂMICA">Cerâmica</option><option value="GEL">Gel</option><option value="PRIVACIDADE">Privacidade</option></select><input type="number" step="0.50" id="bulkPrice" placeholder="R$ Novo Preço" class="flex-1 bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs focus:border-indigo-500 outline-none"><button id="btnBulkUpdate" class="px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl uppercase transition">Aplicar</button></div></div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"><div class="p-3 bg-gray-50 rounded-xl text-center border border-gray-100"><p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Custo Médio</p><p id="meanCostDisplay" class="text-sm font-bold text-gray-800">R$ 0</p></div><div class="p-3 bg-gray-50 rounded-xl text-center border border-gray-100"><p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Mediana Custo</p><p id="medianCostDisplay" class="text-sm font-bold text-gray-800">R$ 0</p></div><div class="p-3 bg-emerald-50/50 rounded-xl text-center border border-emerald-100/50"><p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mb-1">Venda Média</p><p id="meanSaleDisplay" class="text-sm font-bold text-emerald-800">R$ 0</p></div><div class="p-3 bg-emerald-50/50 rounded-xl text-center border border-emerald-100/50"><p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mb-1">Mediana Venda</p><p id="medianSaleDisplay" class="text-sm font-bold text-emerald-800">R$ 0</p></div></div><div class="border border-gray-100 rounded-2xl overflow-hidden"><div class="overflow-y-auto max-h-80"><table class="w-full"><thead class="bg-gray-50 sticky top-0 text-[10px] font-bold text-gray-400 uppercase tracking-wider"><tr><th class="px-4 py-3 text-left">Modelo</th><th class="px-2 py-3 text-right">Custo</th><th class="px-2 py-3 text-center">Venda</th><th class="px-2 py-3 text-center">Evol.</th><th class="px-2 py-3 text-right text-indigo-600">Sugerido</th></tr></thead><tbody id="medianListBody" class="text-xs divide-y divide-gray-50"></tbody></table></div></div></div></div></div>
+                    <div id="medianModal" class="modal"><div class="modal-content"><div class="flex justify-between items-center p-6 border-b border-gray-100"><h2 class="text-lg font-bold text-gray-800">Inteligência Financeira</h2><button class="text-gray-400 hover:text-gray-600 transition closeModalBtn" data-modal="medianModal">&times;</button></div><div class="p-6"><div class="bg-indigo-50/50 p-5 rounded-2xl mb-6 border border-indigo-100/50"><h3 class="text-xs font-bold text-indigo-500 mb-4 uppercase tracking-wide">Ajuste de Preços em Massa</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
+                            <div class="col-span-12 md:col-span-3">
+                                <label class="block text-[10px] font-bold text-indigo-400 mb-1 uppercase">Categoria</label>
+                                <select id="bulkCategory" class="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs uppercase focus:border-indigo-500 outline-none text-indigo-900 font-bold"><option value="ALL">TODAS</option><option value="VIDRO">Vidro</option><option value="CERÂMICA">Cerâmica</option><option value="GEL">Gel</option><option value="PRIVACIDADE">Privacidade</option></select>
+                            </div>
+                            <div class="col-span-12 md:col-span-3">
+                                <label class="block text-[10px] font-bold text-indigo-400 mb-1 uppercase">Modelo</label>
+                                <select id="bulkModel" class="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs uppercase focus:border-indigo-500 outline-none text-indigo-900 font-bold"><option value="ALL">TODOS</option></select>
+                            </div>
+                            <div class="col-span-12 md:col-span-3">
+                                <label class="block text-[10px] font-bold text-indigo-400 mb-1 uppercase">Tipo Ajuste</label>
+                                <select id="bulkType" class="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs uppercase focus:border-indigo-500 outline-none text-indigo-900 font-bold"><option value="FIXED">Preço Fixo (R$)</option><option value="PERCENT">Percentual (%)</option></select>
+                            </div>
+                            <div class="col-span-12 md:col-span-2">
+                                <label class="block text-[10px] font-bold text-indigo-400 mb-1 uppercase">Valor</label>
+                                <input type="number" step="0.50" id="bulkPrice" placeholder="0.00" class="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs focus:border-indigo-500 outline-none">
+                            </div>
+                            <div class="col-span-12 md:col-span-1">
+                                <button id="btnBulkUpdate" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2.5 rounded-xl uppercase transition shadow-lg shadow-indigo-100 flex items-center justify-center">OK</button>
+                            </div>
+                        </div>
+                    </div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"><div class="p-3 bg-gray-50 rounded-xl text-center border border-gray-100"><p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Custo Médio</p><p id="meanCostDisplay" class="text-sm font-bold text-gray-800">R$ 0</p></div><div class="p-3 bg-gray-50 rounded-xl text-center border border-gray-100"><p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Mediana Custo</p><p id="medianCostDisplay" class="text-sm font-bold text-gray-800">R$ 0</p></div><div class="p-3 bg-emerald-50/50 rounded-xl text-center border border-emerald-100/50"><p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mb-1">Venda Média</p><p id="meanSaleDisplay" class="text-sm font-bold text-emerald-800">R$ 0</p></div><div class="p-3 bg-emerald-50/50 rounded-xl text-center border border-emerald-100/50"><p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mb-1">Mediana Venda</p><p id="medianSaleDisplay" class="text-sm font-bold text-emerald-800">R$ 0</p></div></div><div class="border border-gray-100 rounded-2xl overflow-hidden"><div class="overflow-y-auto max-h-80"><table class="w-full"><thead class="bg-gray-50 sticky top-0 text-[10px] font-bold text-gray-400 uppercase tracking-wider"><tr><th class="px-4 py-3 text-left">Modelo</th><th class="px-2 py-3 text-right">Custo</th><th class="px-2 py-3 text-center">Venda</th><th class="px-2 py-3 text-center">Evol.</th><th class="px-2 py-3 text-right text-indigo-600">Sugerido</th></tr></thead><tbody id="medianListBody" class="text-xs divide-y divide-gray-50"></tbody></table></div></div></div></div></div>
                 `;
             }
 
@@ -717,7 +739,11 @@
                         this.performOldDeviceCheck();
                         this.view.openModal('shoppingModal'); 
                         break;
-                    case 'predict': this.calculatePredictions(); this.view.openModal('medianModal'); break;
+                    case 'predict': 
+                        this.populateBulkModelSelect();
+                        this.calculatePredictions(); 
+                        this.view.openModal('medianModal'); 
+                        break;
                     case 'inc-qty': this.quickUpdateQty(id, 1); break;
                     case 'dec-qty': this.quickUpdateQty(id, -1); break;
                     case 'move-down': this.manualTogglePriority(id, false); break;
@@ -771,6 +797,20 @@
                     const opt = document.createElement('option');
                     opt.value = idx;
                     opt.textContent = `${item.brand} - ${item.model} (${item.material})`;
+                    sel.appendChild(opt);
+                });
+            }
+
+            populateBulkModelSelect() {
+                const sel = document.getElementById('bulkModel');
+                sel.innerHTML = '<option value="ALL">TODOS</option>';
+                // Get unique models
+                const uniqueModels = [...new Set(this.model.data.map(item => item.model))].sort();
+                
+                uniqueModels.forEach(model => {
+                    const opt = document.createElement('option');
+                    opt.value = model;
+                    opt.textContent = model;
                     sel.appendChild(opt);
                 });
             }
@@ -830,24 +870,71 @@
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const lines = e.target.result.split(/\r\n|\n/);
-                    let added = 0, updated = 0, errors = 0;
-                    lines.forEach(line => {
-                        if (!line.trim()) return;
+                    
+                    // FASE 1: VALIDAÇÃO PRÉVIA (Simulação)
+                    // Nenhuma alteração é feita no banco de dados aqui.
+                    const operations = []; // Armazena as operações válidas para executar depois
+                    
+                    for (let i = 0; i < lines.length; i++) {
+                        const line = lines[i].trim();
+                        if (!line) continue; // Pula linhas vazias
+
                         const parts = line.split(',');
-                        if (parts.length < 5) { errors++; return; }
+                        const lineNumber = i + 1;
+
+                        // Validação 1: Colunas
+                        if (parts.length < 5) {
+                            DialogSystem.alert(`ERRO CRÍTICO NA LINHA ${lineNumber}:\n\nFormato inválido ou colunas insuficientes.\nConteúdo: "${line}"\n\nA importação foi CANCELADA. Nenhuma alteração foi feita.\nPor favor, corrija o arquivo e tente novamente.`);
+                            fileInput.value = '';
+                            return; // Aborta tudo
+                        }
+
                         const [type, model, brand, material, qtyStr] = parts.map(s => s.trim().toUpperCase());
                         const qty = parseInt(qtyStr);
-                        if (isNaN(qty)) { errors++; return; }
-                        const existingIdx = this.model.data.findIndex(i => i.model === model && i.brand === brand && i.type === type && i.material === material);
+
+                        // Validação 2: Tipos de Dados
+                        if (isNaN(qty)) {
+                            DialogSystem.alert(`ERRO CRÍTICO NA LINHA ${lineNumber}:\n\nQuantidade inválida ("${qtyStr}").\nConteúdo: "${line}"\n\nA importação foi CANCELADA. Nenhuma alteração foi feita.\nPor favor, corrija o arquivo e tente novamente.`);
+                            fileInput.value = '';
+                            return; // Aborta tudo
+                        }
+
+                        // Se passou, guarda a operação para executar no lote final
+                        operations.push({ type, model, brand, material, qty });
+                    }
+
+                    // FASE 2: EXECUÇÃO (Só chega aqui se não houve erros)
+                    let added = 0, updated = 0;
+                    
+                    operations.forEach(op => {
+                        const existingIdx = this.model.data.findIndex(i => 
+                            i.model === op.model && 
+                            i.brand === op.brand && 
+                            i.type === op.type && 
+                            i.material === op.material
+                        );
+
                         if (existingIdx !== -1) {
-                            this.model.updateItem(existingIdx, { qty: this.model.data[existingIdx].qty + qty });
+                            const current = this.model.data[existingIdx];
+                            this.model.updateItem(existingIdx, { qty: current.qty + op.qty });
                             updated++;
                         } else {
-                            this.model.addItem({ type, model, brand, material, qty, year: 2026, cost: 2.00, sale: material.includes("CERÂMICA") ? 35.00 : 30.00 });
+                            const isCeramic = op.material.includes("CERÂMICA");
+                            this.model.addItem({
+                                type: op.type,
+                                model: op.model,
+                                brand: op.brand,
+                                material: op.material,
+                                qty: op.qty,
+                                year: 2026, 
+                                cost: 2.00, 
+                                sale: isCeramic ? 35.00 : 30.00
+                            });
                             added++;
                         }
                     });
-                    DialogSystem.alert(`PROCESSAMENTO:\nNOVOS: ${added}\nATUALIZADOS: ${updated}\nERROS: ${errors}`);
+
+                    DialogSystem.alert(`SUCESSO!\n\nO arquivo estava perfeito.\n\nNovos itens: ${added}\nItens atualizados: ${updated}`);
                     this.refreshView();
                     this.refreshShoppingLists();
                     fileInput.value = '';
@@ -863,7 +950,10 @@
                 
                 const lowStock = this.model.data.map((item, idx) => ({ ...item, originalIdx: idx })).filter(item => item.qty <= 1);
                 
-                const allPriority = this.model.data.filter(item => item.isPriority);
+                // FILTER PRIORITY REPLENISHMENT HERE FOR THE LINK
+                // We use the same criteria as the table "Reposição Prioritária"
+                // which is: item.isPriority && item.qty <= 1
+                const priorityReplenishment = this.model.data.filter(item => item.qty <= 1 && item.isPriority);
 
                 let cartEmpty = true;
                 lowStock.forEach(item => {
@@ -883,8 +973,9 @@
                 
                 const link = document.getElementById('unifiedCalendarLink');
                 const title = "REPOSIÇÃO ESTOQUE - LISTA PRIORITÁRIA";
-                let description = "ITENS PRIORITÁRIOS PARA VERIFICAÇÃO:\n\n";
-                allPriority.forEach(i => description += `[${i.qty}] ${i.brand} ${i.model} (${i.type})\n`);
+                let description = "ITENS PARA REPOSIÇÃO PRIORITÁRIA:\n\n";
+                // Use the filtered list for the calendar link
+                priorityReplenishment.forEach(i => description += `[${i.qty}] ${i.brand} ${i.model} (${i.type})\n`);
                 link.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(description)}`;
             }
 
@@ -910,15 +1001,35 @@
 
             handleBulkUpdate() {
                 const cat = document.getElementById('bulkCategory').value;
+                const model = document.getElementById('bulkModel').value; // Get selected model
+                const type = document.getElementById('bulkType').value;
                 const price = parseFloat(document.getElementById('bulkPrice').value);
-                if (!price) return;
+                
+                if (isNaN(price)) return DialogSystem.alert("Digite um valor válido.");
+
                 let count = 0;
                 this.model.data.forEach((item, idx) => {
-                    if (item.material === cat) {
-                        this.model.updateItem(idx, { sale: price });
+                    // Check Category AND Model
+                    const matchCategory = (cat === 'ALL' || item.material === cat);
+                    const matchModel = (model === 'ALL' || item.model === model);
+
+                    if (matchCategory && matchModel) {
+                        let newPrice = 0;
+                        if (type === 'FIXED') {
+                            newPrice = price;
+                        } else if (type === 'PERCENT') {
+                            // price is percentage (e.g., 10 for 10%)
+                            newPrice = item.sale * (1 + (price / 100));
+                        }
+                        
+                        // Round to 2 decimals
+                        newPrice = Math.round(newPrice * 100) / 100;
+                        
+                        this.model.updateItem(idx, { sale: newPrice });
                         count++;
                     }
                 });
+                
                 DialogSystem.alert(`${count} ITENS ATUALIZADOS.`);
                 this.calculatePredictions();
                 this.refreshView();
